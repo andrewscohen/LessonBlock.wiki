@@ -1,5 +1,4 @@
-![RTC Size Table](https://user-images.githubusercontent.com/67562159/105773249-999a6200-5f31-11eb-98f6-64eebf45566e.png)
-
+![CurrApp (1)](https://user-images.githubusercontent.com/67562159/109713330-14791d00-7b6f-11eb-8a73-d20c0b4c61fb.png)
 
 
 ## `Users`
@@ -9,147 +8,85 @@
 | `id`              | integer   | not null, PK     |
 | `username`        | string    | not null, unique |
 | `email`           | string    | not null, unique |
-| `hashedPassword`  | string.binary    | not null                  |
-| `firstName`  | string    | not null                  |
-| `lastName`  | string    | not null                  |
-| `streetAddress`  | string    | not null                  |
-| `city`  | string    | not null                  |
-| `stateProvince`  | string    | not null                  |
-| `country`  | string    | not null                  |
-| `postalCode`  | integer    | not null                  |
-| `createdAt`       | datetime  |                   |
-| `updatedAt`       | datetime  |                   |
+| `hashed_password`  | string.binary    | not null                  |
+| `is_instructor`  | boolean    | not null                  |
 
--   Sequelize `hasMany` `Reviews` association
--   Sequelize `hasMany` `Orders` association
+-   SQLAlchemy `belongsToMany` `Courses` association
 
 
-## `Reviews`
+## `Courses`
 
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, PK          |
-| `rating`               | integer    | not null                       |
-| `content`           | textarea   |                                       |
-| `userId`           | integer   |   not null, FK
-| `productId`           | integer   | not null, FK
-| `createdAt`          | datetime  |                        |
-| `updatedAt`          | datetime  |                       |
+| `id`                 | integer   | not null, PK                   |
+| `name`               | string    | not null                       |
+| `description`        | textarea  | not null                       |
+| `category`           | string    | not null                       |
+| `user_id`            | integer   | not null, FK
 
-- `userId` references `Users` table
-- `productId` reference `Products` table
--   Sequelize `belongsTo` `Users` association
--   Sequelize `belongsTo` `Products` association
 
-## `Products`
+- `user_id` references `Users` table
+-  SQLAlchemy `belongsToMany` `Users` association
+-  SQLAlchemy `hasMany` `Sections` association
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `name`          | string   | not null |
-| `description`         | textarea   | not null |
-| `retailPrice`         | numeric   | not null |
-| `productImg`         | string   | not null |
-| `categoryId`         | integer   | not null, FK |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
+## `Sections`
 
-- `categoryId` references `Categories` table
-- Sequelize `belongsToMany` `Tags` association through `ProductTags` table
-- Sequelize `belongsToMany` `Sizes` through `ProductSizes` table
-- Sequelize `belongsTo` `Categories` association
-- Sequelize `hasMany` `Reviews` association
-- Sequelize `hasMany` `OrderItems` association
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, PK                   |
+| `title`              | string    | not null                       |
+| `is_complete`        | boolean   | not null                       |
+| `course_id`          | integer   | not null, FK                   |
 
-## `Categories`
+- `course_id` references `Courses` table
+-  SQLAlchemy `hasOne` `Course` association
+-  SQLAlchemy `hasOne` `Quiz` association
+-  SQLAlchemy `hasMany` `Lessons` association
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `name`          | string   | not null |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
+## `Lessons`
 
-- Sequelize `hasMany` `Products` association
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, PK                   |
+| `title`              | string    | not null                       |
+| `content_media_type` | string    | not null                       | 
+| `content`            | string    | not null                       | 
+| `content`            | string    | not null                       |
+| `is_complete`        | boolean   | not null                       |
+| `section_id          | integer   | not null, FK                   | 
 
-## `Tags`
+- `section_id` references `Sections` table
+-  SQLAlchemy `hasOne` `Sections` association
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `name`          | string   | not null |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
+## `Quizzes`
 
-- Sequelize `belongsToMany` `Products` association through `ProductTags` table
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, PK                   |
+| `title`              | string    | not null                       |
+| `is_complete`        | boolean   | not null                       |
+| `user_score`         | integer   |                                |
+| `section_id          | integer   | not null, FK                   | 
 
-## `ProductTags`
+- `section_id` references `Sections` table
+-  SQLAlchemy `hasOne` `Sections` association
+-  SQLAlchemy `hasMany` `Quiz_Questions` association
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `tagId`          | integer   | not null  |
-| `productId`         | integer   | not null  |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
+## `Quiz_Questions`
 
-- `tagId` references `Tags` table
-- `productId` references `Products` table
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, PK                   |
+| `question`           | textarea  | not null                       |
+| `answer_1`           | boolean   | not null                       |
+| `answer_2`           | boolean   | not null                       |
+| `answer_3`           | boolean   |                                |
+| `answer_4`           | boolean   |                                |
+| `quiz_id             | integer   | not null, FK                   | 
 
-## `Sizes`
+- `quiz_id` references `Quizzes` table
+-  SQLAlchemy `hasOne` `Quiz` association
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `size`          | string   | not null |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
 
-- Sequelize `belongsToMany` `Products` association through `ProductSizes` table
 
-## `ProductSizes`
 
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `inventoryNum`          | integer   | not null  |
-| `productId`         | integer   | not null  |
-| `sizeId`         | integer   | not null  |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
-
-- `productId` references `Products` table
-- `sizeId` references `Sizes` table
-
-## `Orders`
-
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `startDate`         | dateOnly   | not null  |
-| `endDate`         | dateOnly   | not null  |
-| `orderTotal`         | dateOnly   | not null  |
-| `userId`         | integer   | not null, FK  |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
-
-- `userId` references `Users` table
-- Sequelize `belongsTo` `Users` association
-- Sequelize `belongsTo` `OrderItems` association
-
-## `OrderItems`
-
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, PK          |
-| `productQty`          | integer   | not null  |
-| `productPrice`         | numeric   | not null  |
-| `productId`         | integer   | not null, FK  |
-| `orderId`         | integer   | not null, FK  |
-| `createdAt`       | datetime  | not null                       |
-| `updatedAt`       | datetime  | not null                       |
-
-- `productId` references `Products` table
-- `orderId` references `Orders` table
-- Sequelize `belongsTo` `Products` association
-- Sequelize `belongsToMany` `Orders` association
