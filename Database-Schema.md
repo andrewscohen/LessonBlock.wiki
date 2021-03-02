@@ -64,8 +64,8 @@
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, PK                   |
 | `title`              | string    | not null                       |
-| `is_complete`        | boolean   | not null                       |
 | `user_score`         | integer   |                                |
+| `is_complete`        | boolean   | not null                       |
 | `section_id          | integer   | not null, FK                   | 
 
 - `section_id` references `Sections` table
