@@ -93,20 +93,30 @@
 
 **As an instructor with sections, I want to be able to add, edit and delete lessons.**
 
-- What can I see on the detail page each section
-  - The art location's detail page will display a photo of the artwork along with its address and potentially a title, description, and the artist.
-  - Art location detail pages will also display a list of comments
 
-**As a logged-in user, I want to be able to modify my created art locations.**
+- How would I be able to create a new lesson?
 
-- If I created an art location, how can I edit its page?
+  - Instructors can click a button on the section page to add a new lesson.
 
-  - If a user is looking at a detail page for a location they created, they'll be able to click an "Edit" button
+- What can I see on the Create A Lesson page in each section?
+  - Instructors will be asked if it is a text lesson or a video lesson. If it is a text lesson, they can upload documents to display such as a markdown file. If it is a video, they will be asked to provide a link to the video, so the app can embed it into the site for display. 
 
-- How can I delete one of my locations?
-  - Currently, users do not have the option to delete art locations.
+**As an instructor, I want to be able to modify my lessons.**
 
-**As a logged-in user, I want to be able to write comments on art location pages.**
+- If I created a lesson, how can I edit its page?
 
-- How can I write a comment on an art location's page?
-  - Users can enter their comment into a textarea displayed above the list of comments
+  - If an instructor wants to edit or delete their lesson, there will be buttons next to each lesson on the Sections page to do so. The page will delete if a delete is selected and if they want to edit it, they can just reupload the new resources. 
+
+
+**As an instructor, I want to be able to write quizzes for each section.**
+
+- Instructors can click a button on the section page to add a new quiz.
+
+- What can I see on the Create A Quiz page in each section?
+  - Instructors can add questions with either "True/False" values or a maximum of 4 choices in a multiple choice question. 
+
+- Is there a limit to how many questions I can submit? 
+  - Not at this time
+
+- What if I want to edit or delete a question? 
+  - There will be a button next to either question that allows you to edit the text of a question, any of the answers or just delete the whole thing
